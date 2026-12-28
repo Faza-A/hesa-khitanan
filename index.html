@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syukuran Khitanan - Hesa Rizha Mohammad</title>
+  <meta name="description" content="Undangan Syukuran Khitanan Hesa Rizha Mohammad, Putra pertama dari Bapak Mohammad Hendra Faizal & Ibu Sara Ismaemi." />
+
+  <!-- Google Fonts matching offline invitation style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@600;700;800&family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0e304c;
+      --teal: #2b7ea1;
+      --teal-dark: #1d5d7a;
+      --sky: #b5d9e5;
+      --sky-light: #e2f1f6;
+      --cream: #f8f7ec;
+      --yellow: #f9d64a;
+      --yellow-dark: #e5be29;
+      --gold-warm: #d9a036;
+      --text-dark: #0e304c;
+      --text-muted: #2c4a63;
+      --white: #ffffff;
+      --shadow: 0 14px 36px rgba(14, 48, 76, 0.16);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--sky);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Full-page subtle Islamic geometric star lattice */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%232b7ea1' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M32 0L40 24L64 32L40 40L32 64L24 40L0 32L24 24Z'/%3E%3Cpath d='M32 10L38 26L54 32L38 38L32 54L26 38L10 32L26 26Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Floating Music Toggle Button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--yellow);
+      border: 2.5px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 6px 16px rgba(14, 48, 76, 0.28);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .music-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-btn.playing {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reusable star-pattern header strip matching offline card */
+    .star-header {
+      position: relative;
+      background-color: var(--sky);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232b7ea1' stroke-opacity='0.45' stroke-width='1.2'%3E%3Cpath d='M28 0L35 21L56 28L35 35L28 56L21 35L0 28L21 21Z'/%3E%3Cpath d='M28 8L33 23L48 28L33 33L28 48L23 33L8 28L23 23Z'/%3E%3Cpath d='M0 0L28 28M56 0L28 28M0 56L28 28M56 56L28 28' stroke-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 56px 56px;
+      padding: 36px 20px 64px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Curved white/cream Islamic arch cut at the bottom of .star-header */
+    .arch-cut {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      display: block;
+    }
+
+    /* Cover Overlay */
+    .cover {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(170deg, var(--teal) 0%, var(--navy) 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 1000;
+      overflow: hidden;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b5d9e5' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M32 0L40 24L64 32L40 40L32 64L24 40L0 32L24 24Z'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .cover.hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .cover-lanterns {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 0 18px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.2rem);
+      color: var(--sky);
+      font-weight: 400;
+      margin-bottom: -10px;
+    }
+
+    .cover h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.8rem, 8.5vw, 4.2rem);
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+    }
+
+    .cover-name-pill {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+      padding: 8px 26px;
+      border-radius: 50px;
+      margin: 6px 0 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .cover-guest {
+      margin: 22px auto 28px;
+      padding: 16px 26px;
+      border: 2px solid rgba(181, 217, 229, 0.45);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    .cover-guest p {
+      font-size: 0.9rem;
+      color: var(--sky-light);
+      margin-bottom: 4px;
+    }
+
+    .cover-guest h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 0 rgba(14, 48, 76, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2.5px solid var(--teal);
+      color: var(--navy);
+      background: var(--white);
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 20px 14px 60px;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 3px solid var(--teal);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-padded {
+      padding: 36px 22px;
+    }
+
+    .hero-body {
+      padding: 8px 22px 34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Soft mosque silhouette behind photo */
+    .mosque-bg {
+      position: absolute;
+      bottom: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 440px;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Mandala corner accents */
+    .mandala {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .mandala-bl {
+      bottom: -36px;
+      left: -36px;
+    }
+
+    .mandala-br {
+      bottom: -36px;
+      right: -36px;
+      transform: scaleX(-1);
+    }
+
+    /* Title row with hanging lanterns */
+    .title-lantern-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lantern-svg {
+      width: 48px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(14, 48, 76, 0.2));
+      animation: sway 4.5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .lantern-svg.delay {
+      animation-delay: -2.2s;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+      background: rgba(248, 247, 236, 0.9);
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 50px;
+      border: 1.5px solid var(--teal);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--navy);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: -8px;
+    }
+
+    .heading-bold {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.3rem, 7vw, 3.1rem);
+      color: var(--navy);
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.6rem, 4.8vw, 2.05rem);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .text-body {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 490px;
+      margin: 0 auto;
+    }
+
+    /* Profile Photo - Cleanly framed inside circle */
+    .photo-frame {
+      width: min(240px, 70vw);
+      aspect-ratio: 1 / 1;
+      margin: 10px auto 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle, var(--white) 0%, var(--sky-light) 100%);
+      border: 4px solid var(--teal);
+      box-shadow: 0 10px 24px rgba(14, 48, 76, 0.16);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      transform: scale(1.08);
+      transform-origin: bottom center;
+    }
+
+    /* Yellow Name Banner overlapping bottom of photo */
+    .name-ribbon {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 4.8vw, 1.7rem);
+      padding: 8px 30px;
+      border-radius: 50px;
+      margin-top: -18px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 6px 14px rgba(14, 48, 76, 0.16);
+      border: 2px solid var(--navy);
+    }
+
+    .parents-info {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .parents-info strong {
+      color: var(--navy);
+      display: block;
+      margin-top: 4px;
+      font-size: 1.05rem;
+    }
+
+    .card-sky-band {
+      background: var(--sky);
+      border-top: 2px solid rgba(43, 126, 161, 0.25);
+      padding: 28px 22px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .date-box {
+      border: 3px solid var(--teal);
+      outline: 2px solid var(--sky-light);
+      outline-offset: -7px;
+      background: var(--cream);
+      border-radius: 50px;
+      padding: 16px 26px;
+      margin: 14px auto 18px;
+      max-width: 400px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .date-box .day {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .date-box .time {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .address-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(43, 126, 161, 0.35);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 0 auto 18px;
+      color: var(--navy);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cd-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 12px 6px;
+      border-bottom: 4px solid var(--yellow);
+    }
+
+    .cd-box span {
+      display: block;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--yellow);
+      line-height: 1.1;
+    }
+
+    .cd-box small {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--sky);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Galeri Keluarga */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      border: 3px solid var(--teal);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--sky-light);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .gallery-wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover,
+    .gallery-item:focus-visible {
+      border-color: var(--yellow);
+      outline: none;
+    }
+
+    .gallery-item:focus-visible {
+      box-shadow: 0 0 0 3px var(--navy);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .lightbox {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      background: rgba(14, 48, 76, 0.94);
+    }
+
+    .lightbox[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox img {
+      width: min(92vw, 620px);
+      height: 80%;
+      object-fit: contain;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2.5px solid var(--navy);
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:focus-visible {
+      outline: 3px solid var(--white);
+    }
+
+    .lightbox-close { top: 14px; right: 14px; }
+    .lightbox-prev { bottom: 18px; left: calc(50% - 56px); }
+    .lightbox-next { bottom: 18px; right: calc(50% - 56px); }
+
+    /* Guestbook Form */
+    .form-group {
+      text-align: left;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--sky);
+      background: var(--white);
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+    }
+
+    .wishes-list {
+      margin-top: 22px;
+      text-align: left;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wish-item {
+      background: var(--sky-light);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--teal);
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .wish-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy);
+    }
+
+    .wish-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .wish-message {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--navy);
+      font-size: 0.88rem;
+      padding-top: 8px;
+      opacity: 0.85;
+    }
+
+    .card-wave-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--teal), var(--navy), var(--teal));
+    }
+
+    @media (max-width: 480px) {
+      .lantern-svg {
+        width: 38px;
+      }
+      .countdown {
+        gap: 6px;
+      }
+      .cd-box span {
+        font-size: 1.35rem;
+      }
+      .mandala {
+        width: 98px;
+        height: 98px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER DEPAN -->
+  <div class="cover" id="cover">
+    <div class="cover-lanterns">
+      <svg class="lantern-svg" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="26" stroke="#f9d64a" stroke-width="2.5"/>
+        <circle cx="32" cy="24" r="5" stroke="#f9d64a" stroke-width="2.5"/>
+        <path d="M22 36C22 29 42 29 42 36H22Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+        <rect x="16" y="36" width="32" height="40" rx="6" fill="#0e304c" stroke="#f9d64a" stroke-width="2"/>
+        <path d="M22 44H42V68C42 71 22 71 22 68V44Z" fill="#f9d64a"/>
+        <path d="M32 48C37 53 39 59 39 63C39 66 25 66 25 63C25 59 27 53 32 48Z" fill="#fff6cc"/>
+        <path d="M18 76H46L42 84H22L18 76Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+        <circle cx="32" cy="89" r="3.5" fill="#f9d64a"/>
+      </svg>
+      <svg class="lantern-svg delay" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="32" y1="0" x2="32" y2="26" stroke="#f9d64a" stroke-width="2.5"/>
+        <circle cx="32" cy="24" r="5" stroke="#f9d64a" stroke-width="2.5"/>
+        <path d="M22 36C22 29 42 29 42 36H22Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+        <rect x="16" y="36" width="32" height="40" rx="6" fill="#0e304c" stroke="#f9d64a" stroke-width="2"/>
+        <path d="M22 44H42V68C42 71 22 71 22 68V44Z" fill="#f9d64a"/>
+        <path d="M32 48C37 53 39 59 39 63C39 66 25 66 25 63C25 59 27 53 32 48Z" fill="#fff6cc"/>
+        <path d="M18 76H46L42 84H22L18 76Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+        <circle cx="32" cy="89" r="3.5" fill="#f9d64a"/>
+      </svg>
+    </div>
+
+    <div class="cover-content">
+      <p class="cover-script">Syukuran</p>
+      <h1>Khitanan</h1>
+      <div class="cover-name-pill">Hesa Rizha Mohammad</div>
+      <p style="font-size: 0.95rem; color: var(--sky-light); margin-top: 6px;">Sabtu, 02 Januari 2027</p>
+
+      <div class="cover-guest">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h3 id="guestName">Tamu Undangan</h3>
+      </div>
+
+      <button class="btn-primary" onclick="openInvitation()">
+        Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container">
+
+    <!-- HERO: Salam Pembuka, Star Arch, Lanterns, Mosque Silhouette, Photo & Mandala -->
+    <section class="card">
+      <div class="star-header">
+        <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <svg class="arch-cut" viewBox="0 0 600 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,60 L0,18 Q180,18 240,6 Q280,0 300,0 Q320,0 360,6 Q420,18 600,18 L600,60 Z" fill="#f8f7ec"/>
+          <path d="M0,18 Q180,18 240,6 Q280,0 300,0 Q320,0 360,6 Q420,18 600,18" fill="none" stroke="#2b7ea1" stroke-width="5"/>
+        </svg>
+      </div>
+
+      <div class="hero-body">
+        <svg class="mosque-bg" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M200 10C185 35 155 55 155 90H245C245 55 215 35 200 10Z" fill="#2b7ea1"/>
+          <rect x="145" y="90" width="110" height="90" fill="#2b7ea1"/>
+          <path d="M90 55C80 70 65 82 65 102H115C115 82 100 70 90 55Z" fill="#2b7ea1"/>
+          <rect x="65" y="102" width="50" height="78" fill="#2b7ea1"/>
+          <path d="M310 55C300 70 285 82 285 102H335C335 82 320 70 310 55Z" fill="#2b7ea1"/>
+          <rect x="285" y="102" width="50" height="78" fill="#2b7ea1"/>
+          <rect x="20" y="35" width="22" height="145" fill="#2b7ea1"/>
+          <path d="M31 15L42 35H20L31 15Z" fill="#2b7ea1"/>
+          <rect x="358" y="35" width="22" height="145" fill="#2b7ea1"/>
+          <path d="M369 15L380 35H358L369 15Z" fill="#2b7ea1"/>
+          <path d="M180 180V135C180 120 220 120 220 135V180H180Z" fill="#f8f7ec"/>
+        </svg>
+
+        <svg class="mandala mandala-bl" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <circle r="54" fill="none" stroke="#2b7ea1" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(45)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(90)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(135)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(180)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(225)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(270)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(315)"/>
+            <circle r="16" fill="#0e304c"/>
+            <circle r="8" fill="#f9d64a"/>
+          </g>
+        </svg>
+        <svg class="mandala mandala-br" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <circle r="54" fill="none" stroke="#2b7ea1" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(45)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(90)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(135)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(180)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(225)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" stroke="#d9a036" stroke-width="1" transform="rotate(270)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(315)"/>
+            <circle r="16" fill="#0e304c"/>
+            <circle r="8" fill="#f9d64a"/>
+          </g>
+        </svg>
+
+        <div class="title-lantern-row">
+          <svg class="lantern-svg" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="32" y1="0" x2="32" y2="26" stroke="#d9a036" stroke-width="2.5"/>
+            <circle cx="32" cy="24" r="5" stroke="#d9a036" stroke-width="2.5"/>
+            <path d="M22 36C22 29 42 29 42 36H22Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+            <rect x="16" y="36" width="32" height="40" rx="6" fill="#0e304c" stroke="#2b7ea1" stroke-width="2"/>
+            <path d="M22 44H42V68C42 71 22 71 22 68V44Z" fill="#f9d64a"/>
+            <path d="M32 48C37 53 39 59 39 63C39 66 25 66 25 63C25 59 27 53 32 48Z" fill="#fff6cc"/>
+            <path d="M18 76H46L42 84H22L18 76Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+            <circle cx="32" cy="89" r="3.5" fill="#d9a036"/>
+          </svg>
+
+          <div>
+            <p class="heading-script">Syukuran</p>
+            <h2 class="heading-bold">Khitanan</h2>
+          </div>
+
+          <svg class="lantern-svg delay" viewBox="0 0 64 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="32" y1="0" x2="32" y2="26" stroke="#d9a036" stroke-width="2.5"/>
+            <circle cx="32" cy="24" r="5" stroke="#d9a036" stroke-width="2.5"/>
+            <path d="M22 36C22 29 42 29 42 36H22Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+            <rect x="16" y="36" width="32" height="40" rx="6" fill="#0e304c" stroke="#2b7ea1" stroke-width="2"/>
+            <path d="M22 44H42V68C42 71 22 71 22 68V44Z" fill="#f9d64a"/>
+            <path d="M32 48C37 53 39 59 39 63C39 66 25 66 25 63C25 59 27 53 32 48Z" fill="#fff6cc"/>
+            <path d="M18 76H46L42 84H22L18 76Z" fill="#2b7ea1" stroke="#0e304c" stroke-width="2"/>
+            <circle cx="32" cy="89" r="3.5" fill="#d9a036"/>
+          </svg>
+        </div>
+
+        <div class="photo-frame">
+          <img
+            src="https://i.ibb.co.com/h1BkNP98/Gemini-Generated-Image-1.png"
+            alt="Hesa Rizha Mohammad"
+            onerror="this.src='https://ui-avatars.com/api/?name=Hesa+Rizha&background=2b7ea1&color=ffffff&size=300'"
+          >
+        </div>
+
+        <div class="name-ribbon">Hesa Rizha Mohammad</div>
+      </div>
+
+      <div class="card-sky-band">
+        <p class="text-body" style="color: var(--navy); margin-bottom: 6px;">
+          Kami mengundang Anda menghadiri syukuran khitan putra pertama dari:
+        </p>
+        <p class="parents-info">
+          <strong>Bapak Mohammad Hendra Faizal & Ibu Sara Ismaemi</strong>
+        </p>
+      </div>
+      <div class="card-wave-bar"></div>
+    </section>
+
+    <!-- WAKTU & TEMPAT -->
+    <section class="card">
+      <div class="card-wave-bar"></div>
+      <div class="card-padded" style="padding-bottom: 24px;">
+        <p class="subtitle">Waktu & Tempat</p>
+        <h2 class="title">Pelaksanaan Acara</h2>
+
+        <div class="date-box">
+          <div class="day">Sabtu, 02 Januari 2027</div>
+          <div class="time">10.00 – 13.00 WITA</div>
+        </div>
+      </div>
+
+      <div class="card-sky-band" style="padding-top: 24px;">
+        <svg class="mandala mandala-bl" style="opacity:0.45;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(45)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(90)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(135)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(180)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(225)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(270)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(315)"/>
+          </g>
+        </svg>
+        <svg class="mandala mandala-br" style="opacity:0.45;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(60,60)">
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(45)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(90)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(135)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(180)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(225)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#f9d64a" transform="rotate(270)"/>
+            <path d="M0,-50 Q14,-28 0,-12 Q-14,-28 0,-50Z" fill="#2b7ea1" transform="rotate(315)"/>
+          </g>
+        </svg>
+
+        <div class="address-box">
+          <strong>BTN Sudak Palace, Blok B No. 14</strong><br>
+          Kebun Sudak, Kel. Terong Tawah,<br>
+          Kec. Labuapi, Kota Mataram,<br>
+          Nusa Tenggara Barat 83361
+        </div>
+
+        <div class="countdown" id="countdown">
+          <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+          <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+          <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+          <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+        </div>
+
+        <div class="btn-group">
+          <a href="https://maps.app.goo.gl/SCRKq9Y74JSWudNS8" target="_blank" rel="noopener" class="btn-primary">
+            Buka Google Maps
+          </a>
+          <a id="calendarBtn" target="_blank" rel="noopener" class="btn-outline">
+            Simpan ke Kalender
+          </a>
+        </div>
+      </div>
+      <div class="card-wave-bar"></div>
+    </section>
+
+    <!-- GALERI KELUARGA -->
+    <section class="card">
+      <div class="card-wave-bar"></div>
+      <div class="card-padded">
+        <p class="subtitle">Galeri</p>
+        <h2 class="title">Momen Keluarga</h2>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button type="button" class="gallery-item gallery-wide" aria-label="Perbesar foto: Foto keluarga di Mandalika">
+            <img src="https://i.ibb.co.com/chBbHKWG/Whats-App-Image-2026-12-28-at-5-18-12-PM-1.jpg" alt="Foto keluarga di Mandalika" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Foto keluarga di kamar">
+            <img src="https://i.ibb.co.com/FqqgfXCL/Whats-App-Image-2026-12-28-at-5-18-13-PM-1.jpg" alt="Foto keluarga di kamar" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Foto keluarga di acara ulang tahun">
+            <img src="https://i.ibb.co.com/Z6cRC2sG/Whats-App-Image-2026-12-28-at-5-18-14-PM.jpg" alt="Foto keluarga di acara ulang tahun" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa di depan patung dinosaurus">
+            <img src="https://i.ibb.co.com/1YtK8H5m/Whats-App-Image-2026-12-28-at-5-18-11-PM.jpg" alt="Hesa di depan patung dinosaurus" loading="lazy" style="object-position: center 90%;">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Ilustrasi keluarga">
+            <img src="https://i.ibb.co.com/hRzTqcXG/Whats-App-Image-2026-12-28-at-4-47-57-PM.jpg" alt="Ilustrasi keluarga" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa bersama Ayah">
+            <img src="https://i.ibb.co.com/d0Kv5CkR/Whats-App-Image-2026-12-28-at-4-47-58-PM-1.jpg" alt="Hesa bersama Ayah" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa di kolam bola">
+            <img src="https://i.ibb.co.com/v44LXv5G/Whats-App-Image-2026-12-28-at-4-55-56-PM.jpg" alt="Hesa di kolam bola" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa dan adik di kolam bola">
+            <img src="https://i.ibb.co.com/XxJR05HD/Whats-App-Image-2026-12-28-at-4-56-03-PM.jpg" alt="Hesa dan adik di kolam bola" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa memegang kado">
+            <img src="https://i.ibb.co.com/vx7M0b2n/Whats-App-Image-2026-12-28-at-4-48-01-PM.jpg" alt="Hesa memegang kado" loading="lazy">
+          </button>
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa bermain ayunan">
+            <img src="https://i.ibb.co.com/rf7xkRyN/Whats-App-Image-2026-12-28-at-4-47-59-PM.jpg" alt="Hesa bermain ayunan" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUKU TAMU & DOA -->
+    <section class="card">
+      <div class="card-wave-bar"></div>
+      <div class="card-padded">
+        <p class="subtitle">Doa & Ucapan</p>
+        <h2 class="title">Kirim Doa Restu</h2>
+        <p class="text-body" style="margin-bottom: 18px;">
+          Ucapan dan doa restu Bapak/Ibu/Saudara/i merupakan anugerah yang sangat berarti bagi kami.
+        </p>
+
+        <form id="wishForm" onsubmit="submitWish(event)">
+          <div class="form-group">
+            <label for="senderName">Nama Lengkap</label>
+            <input type="text" id="senderName" placeholder="Contoh: Keluarga Besar..." required>
+          </div>
+          <div class="form-group">
+            <label for="attendance">Konfirmasi Kehadiran</label>
+            <select id="attendance">
+              <option value="Hadir">InsyaAllah Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+              <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">Doa & Ucapan</label>
+            <textarea id="senderMessage" rows="3" placeholder="Tuliskan doa terbaik untuk Hesa Rizha Mohammad..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Kirim Ucapan</button>
+        </form>
+
+        <div class="wishes-list" id="wishesList"></div>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="card">
+      <div class="card-padded" style="padding-bottom: 24px;">
+        <p class="text-body" style="margin-bottom: 14px;">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada putra kami.
+        </p>
+        <h3 style="font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 10px;">
+          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        </h3>
+      </div>
+      <div class="card-sky-band" style="padding: 18px 20px;">
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Hormat kami yang berbahagia,</p>
+        <p style="font-weight: 700; color: var(--navy); margin-top: 4px;">
+          Keluarga Bapak Mohammad Hendra Faizal & Ibu Sara Ismaemi
+        </p>
+      </div>
+      <div class="card-wave-bar"></div>
+    </section>
+
+    <footer>
+      <p>Syukuran Khitanan © 2027 <strong>Hesa Rizha Mohammad</strong></p>
+    </footer>
+  </main>
+
+  <!-- Tampilan foto besar -->
+  <dialog class="lightbox" id="lightbox" aria-label="Foto keluarga">
+    <img id="lightboxImg" alt="">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">&#8249;</button>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">&#8250;</button>
+  </dialog>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="https://www.image2url.com/r2/default/audio/1798450467542-66395027-4c85-42b9-9603-b2a9df96e101.mp3" preload="auto" loop></audio>
+
+  <!-- Floating Play/Pause Button -->
+  <button id="musicBtn" class="music-btn" onclick="toggleMusic()" aria-label="Toggle Musik">
+    ♪
+  </button>
+
+  <script>
+    // 1. Background Music Controller
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const MUSIC_START = 20; // detik awal lagu diputar
+
+    function seekToStart() {
+      bgMusic.currentTime = MUSIC_START;
+    }
+
+    bgMusic.addEventListener('play', () => musicBtn.classList.add('playing'));
+    bgMusic.addEventListener('pause', () => musicBtn.classList.remove('playing'));
+
+    function playMusic() {
+      bgMusic.play().catch(err => console.warn('Musik gagal diputar:', err));
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+      }
+    }
+
+    // 2. Ambil nama tamu dari URL (?to=Nama+Tamu)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guest = urlParams.get('to');
+    if (guest) {
+      document.getElementById('guestName').textContent = guest;
+      document.getElementById('senderName').value = guest;
+    }
+
+    // 3. Fungsi buka cover + putar musik
+    function openInvitation() {
+      document.getElementById('cover').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+
+      musicBtn.classList.add('visible');
+      if (bgMusic.readyState >= 1) {
+        seekToStart();
+      } else {
+        bgMusic.addEventListener('loadedmetadata', seekToStart, { once: true });
+      }
+      playMusic();
+    }
+
+    // Lock scroll saat cover masih tampil
+    document.body.style.overflow = 'hidden';
+
+    // 4. Hitung Mundur ke 02 Januari 2027 pukul 10:00 WITA (UTC+8)
+    const targetDate = new Date("2027-01-02T10:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p style="grid-column: 1 / -1; color: var(--navy); font-weight: 700;">Acara sedang berlangsung / telah dilaksanakan.</p>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 5. Tombol Simpan ke Google Calendar (10:00 - 13:00 WITA = 02:00 - 05:00 UTC)
+    const calTitle = encodeURIComponent("Syukuran Khitanan Hesa Rizha Mohammad");
+    const calDetails = encodeURIComponent("Syukuran Khitanan putra pertama dari Bapak Mohammad Hendra Faizal & Ibu Sara Ismaemi.");
+    const calLocation = encodeURIComponent("BTN Sudak Palace, Blok B No. 14, Kebun Sudak, Kel. Terong Tawah, Kec. Labuapi, Kota Mataram, NTB 83361");
+    const calDates = "20270102T020000Z/20270102T050000Z";
+    document.getElementById('calendarBtn').href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${calDates}&details=${calDetails}&location=${calLocation}`;
+
+    // 6. Buku Tamu sederhana (tersimpan di localStorage browser)
+    const defaultWishes = [
+      {
+        name: "Keluarga Besar",
+        status: "Hadir",
+        message: "Barakallah, semoga Hesa menjadi anak yang shalih, sehat selalu, cerdas, dan berbakti kepada kedua orang tua. Aamiin."
+      }
+    ];
+
+    function getWishes() {
+      const saved = localStorage.getItem('khitan_wishes_hesa');
+      return saved ? JSON.parse(saved) : defaultWishes;
+    }
+
+    function renderWishes() {
+      const list = document.getElementById('wishesList');
+      const wishes = getWishes();
+      list.innerHTML = wishes.map(w => `
+        <div class="wish-item">
+          <div class="wish-header">
+            <span class="wish-name">${escapeHtml(w.name)}</span>
+            <span class="wish-status">${escapeHtml(w.status)}</span>
+          </div>
+          <p class="wish-message">${escapeHtml(w.message)}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitWish(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const status = document.getElementById('attendance').value;
+      const message = document.getElementById('senderMessage').value.trim();
+      if (!name || !message) return;
+
+      const wishes = getWishes();
+      wishes.unshift({ name, status, message });
+      localStorage.setItem('khitan_wishes_hesa', JSON.stringify(wishes));
+
+      document.getElementById('senderMessage').value = '';
+      renderWishes();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    renderWishes();
+
+    // 7. Galeri: ketuk foto untuk memperbesar, geser untuk ganti foto
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const galleryPhotos = [...document.querySelectorAll('#galleryGrid img')];
+    let photoIndex = 0;
+    let touchStartX = 0;
+
+    function showPhoto(index) {
+      photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+      lightboxImg.src = galleryPhotos[photoIndex].src;
+      lightboxImg.alt = galleryPhotos[photoIndex].alt;
+    }
+
+    galleryPhotos.forEach((img, index) => {
+      img.parentElement.addEventListener('click', () => {
+        showPhoto(index);
+        lightbox.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('lightboxPrev').addEventListener('click', () => showPhoto(photoIndex - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => showPhoto(photoIndex + 1));
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('close', () => { document.body.style.overflow = 'auto'; });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+      if (e.key === 'ArrowRight') showPhoto(photoIndex + 1);
+    });
+    lightbox.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const moved = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(moved) > 50) showPhoto(photoIndex + (moved < 0 ? 1 : -1));
+    });
+  </script>
+</body>
+</html>
