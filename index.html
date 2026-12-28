@@ -564,27 +564,84 @@
     }
 
     /* Galeri Keluarga */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .gallery-track {
+      display: flex;
       gap: 10px;
       margin-top: 6px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      border-radius: 16px;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
     }
 
     .gallery-item {
-      aspect-ratio: 3 / 4;
+      flex: 0 0 100%;
+      aspect-ratio: 1 / 1;
       padding: 0;
       border: 3px solid var(--teal);
       border-radius: 16px;
       overflow: hidden;
       background: var(--sky-light);
       cursor: pointer;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
       transition: border-color 0.2s ease;
     }
 
-    .gallery-wide {
-      grid-column: 1 / -1;
-      aspect-ratio: 4 / 3;
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .gallery-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid var(--navy);
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gallery-btn:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .gallery-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .gallery-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--sky);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .gallery-dots span.active {
+      width: 20px;
+      background: var(--teal);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-track {
+        scroll-behavior: auto;
+      }
     }
 
     .gallery-item img {
@@ -602,7 +659,7 @@
     }
 
     .gallery-item:focus-visible {
-      box-shadow: 0 0 0 3px var(--navy);
+      box-shadow: inset 0 0 0 3px var(--navy);
     }
 
     .gallery-item:hover img {
@@ -993,8 +1050,8 @@
         <p class="subtitle">Galeri</p>
         <h2 class="title">Momen Keluarga</h2>
 
-        <div class="gallery-grid" id="galleryGrid">
-          <button type="button" class="gallery-item gallery-wide" aria-label="Perbesar foto: Foto keluarga di Mandalika">
+        <div class="gallery-track" id="galleryTrack">
+          <button type="button" class="gallery-item" aria-label="Perbesar foto: Foto keluarga di Mandalika">
             <img src="https://i.ibb.co.com/chBbHKWG/Whats-App-Image-2026-12-28-at-5-18-12-PM-1.jpg" alt="Foto keluarga di Mandalika" loading="lazy">
           </button>
           <button type="button" class="gallery-item" aria-label="Perbesar foto: Foto keluarga di kamar">
@@ -1004,7 +1061,7 @@
             <img src="https://i.ibb.co.com/Z6cRC2sG/Whats-App-Image-2026-12-28-at-5-18-14-PM.jpg" alt="Foto keluarga di acara ulang tahun" loading="lazy">
           </button>
           <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa di depan patung dinosaurus">
-            <img src="https://i.ibb.co.com/1YtK8H5m/Whats-App-Image-2026-12-28-at-5-18-11-PM.jpg" alt="Hesa di depan patung dinosaurus" loading="lazy" style="object-position: center 90%;">
+            <img src="https://i.ibb.co.com/1YtK8H5m/Whats-App-Image-2026-12-28-at-5-18-11-PM.jpg" alt="Hesa di depan patung dinosaurus" loading="lazy" style="object-position: center 76%;">
           </button>
           <button type="button" class="gallery-item" aria-label="Perbesar foto: Ilustrasi keluarga">
             <img src="https://i.ibb.co.com/hRzTqcXG/Whats-App-Image-2026-12-28-at-4-47-57-PM.jpg" alt="Ilustrasi keluarga" loading="lazy">
@@ -1024,6 +1081,11 @@
           <button type="button" class="gallery-item" aria-label="Perbesar foto: Hesa bermain ayunan">
             <img src="https://i.ibb.co.com/rf7xkRyN/Whats-App-Image-2026-12-28-at-4-47-59-PM.jpg" alt="Hesa bermain ayunan" loading="lazy">
           </button>
+        </div>
+        <div class="gallery-nav">
+          <button type="button" class="gallery-btn" id="galleryPrev" aria-label="Foto sebelumnya">&#8249;</button>
+          <div class="gallery-dots" id="galleryDots" aria-hidden="true"></div>
+          <button type="button" class="gallery-btn" id="galleryNext" aria-label="Foto berikutnya">&#8250;</button>
         </div>
       </div>
     </section>
@@ -1241,7 +1303,7 @@
     // 7. Galeri: ketuk foto untuk memperbesar, geser untuk ganti foto
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
-    const galleryPhotos = [...document.querySelectorAll('#galleryGrid img')];
+    const galleryPhotos = [...document.querySelectorAll('#galleryTrack img')];
     let photoIndex = 0;
     let touchStartX = 0;
 
@@ -1273,6 +1335,69 @@
       const moved = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(moved) > 50) showPhoto(photoIndex + (moved < 0 ? 1 : -1));
     });
+
+    // 8. Slider galeri: geser atau pakai tombol panah
+    const galleryTrack = document.getElementById('galleryTrack');
+    const gallerySlides = [...galleryTrack.children];
+    const galleryDots = document.getElementById('galleryDots');
+    galleryDots.innerHTML = gallerySlides.map(() => '<span></span>').join('');
+    let slideIndex = 0;
+    let slideSyncTimer;
+
+    function setSlide(index) {
+      slideIndex = (index + gallerySlides.length) % gallerySlides.length;
+      [...galleryDots.children].forEach((dot, i) => dot.classList.toggle('active', i === slideIndex));
+    }
+
+    function goToSlide(index) {
+      setSlide(index);
+      galleryTrack.scrollTo({ left: gallerySlides[slideIndex].offsetLeft - gallerySlides[0].offsetLeft });
+      startAutoSlide();
+    }
+
+    // Samakan titik indikator setelah geseran berhenti
+    galleryTrack.addEventListener('scroll', () => {
+      clearTimeout(slideSyncTimer);
+      slideSyncTimer = setTimeout(() => {
+        const step = gallerySlides[1].offsetLeft - gallerySlides[0].offsetLeft;
+        setSlide(Math.round(galleryTrack.scrollLeft / step));
+      }, 100);
+    }, { passive: true });
+
+    document.getElementById('galleryPrev').addEventListener('click', () => goToSlide(slideIndex - 1));
+    document.getElementById('galleryNext').addEventListener('click', () => goToSlide(slideIndex + 1));
+    setSlide(0);
+
+    // Geser otomatis tiap 2 detik; berhenti saat disentuh, di-hover, diperbesar, atau tidak terlihat
+    const gallerySection = galleryTrack.parentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let autoSlideTimer;
+    let galleryVisible = false;
+    let galleryTouched = false;
+
+    function autoSlidePaused() {
+      return !galleryVisible || galleryTouched || lightbox.open || document.hidden || reducedMotion.matches
+        || gallerySection.matches('.card-padded:has(:focus-visible)')
+        || (window.matchMedia('(hover: hover)').matches && gallerySection.matches(':hover'));
+    }
+
+    function startAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => {
+        if (!autoSlidePaused()) goToSlide(slideIndex + 1);
+      }, 2000);
+    }
+
+    galleryTrack.addEventListener('touchstart', () => { galleryTouched = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(type => galleryTrack.addEventListener(type, () => {
+      galleryTouched = false;
+      startAutoSlide();
+    }));
+    lightbox.addEventListener('close', startAutoSlide);
+    new IntersectionObserver(([entry]) => {
+      galleryVisible = entry.isIntersecting;
+      if (galleryVisible) startAutoSlide();
+    }, { threshold: 0.5 }).observe(galleryTrack);
   </script>
 </body>
 </html>
