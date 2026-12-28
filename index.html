@@ -748,6 +748,21 @@
       border-color: var(--teal);
     }
 
+    .wish-notice {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .wish-notice:empty {
+      display: none;
+    }
+
+    .wish-notice.error {
+      color: #a32626;
+    }
+
     .wishes-list {
       margin-top: 22px;
       text-align: left;
@@ -790,6 +805,7 @@
     }
 
     .wish-message {
+      overflow-wrap: anywhere;
       font-size: 0.9rem;
       color: var(--text-muted);
     }
@@ -1103,7 +1119,7 @@
         <form id="wishForm" onsubmit="submitWish(event)">
           <div class="form-group">
             <label for="senderName">Nama Lengkap</label>
-            <input type="text" id="senderName" placeholder="Contoh: Keluarga Besar..." required>
+            <input type="text" id="senderName" placeholder="Contoh: Keluarga Besar..." maxlength="60" required>
           </div>
           <div class="form-group">
             <label for="attendance">Konfirmasi Kehadiran</label>
@@ -1115,9 +1131,11 @@
           </div>
           <div class="form-group">
             <label for="senderMessage">Doa & Ucapan</label>
-            <textarea id="senderMessage" rows="3" placeholder="Tuliskan doa terbaik untuk Hesa Rizha Mohammad..." required></textarea>
+            <textarea id="senderMessage" rows="3" placeholder="Tuliskan doa terbaik untuk Hesa Rizha Mohammad..." maxlength="500" required></textarea>
           </div>
-          <button type="submit" class="btn-primary" style="width: 100%;">Kirim Ucapan</button>
+          <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+          <button type="submit" class="btn-primary" id="wishSubmit" style="width: 100%;">Kirim Ucapan</button>
+          <p class="wish-notice" id="wishNotice" role="status"></p>
         </form>
 
         <div class="wishes-list" id="wishesList"></div>
@@ -1249,7 +1267,7 @@
     document.getElementById('calendarBtn').href =
       `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${calDates}&details=${calDetails}&location=${calLocation}`;
 
-    // 6. Buku Tamu sederhana (tersimpan di localStorage browser)
+    // 6. Buku Tamu bersama (tersimpan di server lewat /api/wishes)
     const defaultWishes = [
       {
         name: "Keluarga Besar",
@@ -1258,14 +1276,33 @@
       }
     ];
 
-    function getWishes() {
-      const saved = localStorage.getItem('khitan_wishes_hesa');
-      return saved ? JSON.parse(saved) : defaultWishes;
+    let sharedWishes = [];
+
+    function showWishNotice(text, isError) {
+      const notice = document.getElementById('wishNotice');
+      notice.textContent = text;
+      notice.classList.toggle('error', Boolean(isError));
+    }
+
+    async function requestWishes(options) {
+      const response = await fetch('/api/wishes', options);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || '');
+      return data;
+    }
+
+    async function loadWishes() {
+      try {
+        sharedWishes = (await requestWishes()).wishes;
+        renderWishes();
+      } catch {
+        showWishNotice('Ucapan tamu lain belum bisa dimuat. Silakan muat ulang halaman.', true);
+      }
     }
 
     function renderWishes() {
       const list = document.getElementById('wishesList');
-      const wishes = getWishes();
+      const wishes = [...sharedWishes, ...defaultWishes];
       list.innerHTML = wishes.map(w => `
         <div class="wish-item">
           <div class="wish-header">
@@ -1277,19 +1314,39 @@
       `).join('');
     }
 
-    function submitWish(e) {
+    async function submitWish(e) {
       e.preventDefault();
       const name = document.getElementById('senderName').value.trim();
       const status = document.getElementById('attendance').value;
       const message = document.getElementById('senderMessage').value.trim();
+      const website = document.getElementById('website').value;
       if (!name || !message) return;
 
-      const wishes = getWishes();
-      wishes.unshift({ name, status, message });
-      localStorage.setItem('khitan_wishes_hesa', JSON.stringify(wishes));
+      const button = document.getElementById('wishSubmit');
+      button.disabled = true;
+      button.textContent = 'Mengirim...';
+      showWishNotice('');
 
-      document.getElementById('senderMessage').value = '';
-      renderWishes();
+      try {
+        const { wish } = await requestWishes({
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, status, message, website })
+        });
+        document.getElementById('senderMessage').value = '';
+        sharedWishes.unshift(wish);
+        renderWishes();
+        document.getElementById('wishesList').scrollTop = 0;
+        showWishNotice('Terima kasih, ucapan Anda sudah terkirim.');
+        loadWishes();
+      } catch (error) {
+        // Teks ucapan tidak dihapus supaya tamu bisa mencoba lagi
+        const fromServer = error instanceof TypeError ? '' : error.message;
+        showWishNotice(fromServer || 'Ucapan gagal terkirim. Periksa koneksi lalu coba lagi.', true);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Kirim Ucapan';
+      }
     }
 
     function escapeHtml(text) {
@@ -1299,6 +1356,7 @@
     }
 
     renderWishes();
+    loadWishes();
 
     // 7. Galeri: ketuk foto untuk memperbesar, geser untuk ganti foto
     const lightbox = document.getElementById('lightbox');
